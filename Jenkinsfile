@@ -77,9 +77,12 @@ pipeline {
 
         always {
 
-            publishHTML([
-                reportDir: 'flake8-report',
-                reportFiles: 'index.html',
+            ppublishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: '.',
+                reportFiles: 'flake8-report.html',
                 reportName: 'Flake8 Report'
             ])
 
